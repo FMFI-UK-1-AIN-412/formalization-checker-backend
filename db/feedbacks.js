@@ -11,8 +11,8 @@ const getAllFeedbacks= async (bad_formalization_id) => {
                 count(fs.rating) filter (where u.is_admin = false and fs.rating < 0) as dislikes
              FROM feedbacks f
              LEFT JOIN feedback_to_solution fs on f.feedback_id = fs.feedback_id
-             JOIN solutions s on fs.solution_id = s.solution_id
-             JOIN users u on u.github_id = s.user_id
+             LEFT JOIN solutions s on fs.solution_id = s.solution_id
+             LEFT JOIN users u on u.github_id = s.user_id
              WHERE f.bad_formalization_id = $1
              GROUP BY f.feedback_id, f.feedback, f.author, f.active, f.created
              ORDER BY f.created`
